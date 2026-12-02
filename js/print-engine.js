@@ -356,10 +356,9 @@ const PrintEngine = (() => {
 
         rowsHtml += `
           <tr>
-                        <td><strong>${esc(taskName)}</strong>${taskDesc ? `<div style="font-size:7.5pt;color:#475569;margin-top:2pt;">${esc(taskDesc)}</div>` : ''}</td>
-
+            <td>${esc(d.date || '—')}</td>
             <td>${esc(slot.label)}</td>
-            <td><strong>${esc(taskName)}</strong></td>
+            <td><strong>${esc(taskName)}</strong>${taskDesc ? `<div style="font-size:7.5pt;color:#475569;margin-top:2pt;">${esc(taskDesc)}</div>` : ''}</td>
             <td><span class="badge ${badgeClass}">${esc(status.toUpperCase())}</span></td>
             <td>${esc(doneBy || '—')}</td>
             <td>${doneAt ? esc(doneAt.split('T')[1]?.slice(0,5) || doneAt) : '—'}</td>
