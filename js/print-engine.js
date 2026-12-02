@@ -328,7 +328,7 @@ const PrintEngine = (() => {
 
             slots.forEach(slot => {
         const sNum = slot.k[0];
-        const taskId = d[`shift${slot.k}`] || (slot.k.endsWith('a') ? d[`shift${sNum}`] : null) || d[`task${slot.k}`];
+        const taskId = d[`task${slot.k}`] || (slot.k.endsWith('a') ? d[`task${sNum}`] : null) || d[`shift${slot.k}`];
         const status = d[`status${slot.k}`] || (slot.k.endsWith('a') ? d[`status${sNum}`] : null) || 'pending';
         const doneBy = d[`doneBy${slot.k}`] || (slot.k.endsWith('a') ? d[`doneBy${sNum}`] : null) || '';
         const doneAt = d[`doneAt${slot.k}`] || (slot.k.endsWith('a') ? d[`doneAt${sNum}`] : null) || '';
