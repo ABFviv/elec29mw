@@ -326,12 +326,13 @@ const PrintEngine = (() => {
         { k: '3b', label: 'Night (B)' },
       ];
 
-      slots.forEach(slot => {
-        const taskId = d[`task${slot.k}`];
-        const status = d[`status${slot.k}`] || 'pending';
-        const doneBy = d[`doneBy${slot.k}`] || '';
-        const doneAt = d[`doneAt${slot.k}`] || '';
-        const notes = d[`notes${slot.k}`] || '';
+            slots.forEach(slot => {
+        const sNum = slot.k[0];
+        const taskId = d[`shift${slot.k}`] || (slot.k.endsWith('a') ? d[`shift${sNum}`] : null) || d[`task${slot.k}`];
+        const status = d[`status${slot.k}`] || (slot.k.endsWith('a') ? d[`status${sNum}`] : null) || 'pending';
+        const doneBy = d[`doneBy${slot.k}`] || (slot.k.endsWith('a') ? d[`doneBy${sNum}`] : null) || '';
+        const doneAt = d[`doneAt${slot.k}`] || (slot.k.endsWith('a') ? d[`doneAt${sNum}`] : null) || '';
+        const notes = d[`notes${slot.k}`] || (slot.k.endsWith('a') ? d[`notes${sNum}`] : null) || '';
 
         if (filterEmployee && doneBy.toLowerCase() !== filterEmployee.toLowerCase()) {
           return;
@@ -340,17 +341,23 @@ const PrintEngine = (() => {
         totalChecks++;
         if (status === 'done') doneChecks++;
 
-        let taskName = taskId;
-        if (typeof Scheduler !== 'undefined' && Scheduler.getTask) {
+        let taskName = taskId || 'Unassigned';
+        let taskDesc = '';
+        if (typeof Scheduler !== 'undefined' && Scheduler.getTask && taskId) {
           const t = Scheduler.getTask(taskId);
-          if (t) taskName = `${t.code}: ${t.name}`;
+          if (t) {
+            taskName = `${t.code ? t.code + ': ' : ''}${t.name}`;
+            taskDesc = t.description || t.desc || '';
+          }
         }
+
 
         const badgeClass = status === 'done' ? 'badge-green' : (status === 'skipped' ? 'badge-yellow' : 'badge-blue');
 
         rowsHtml += `
           <tr>
-            <td><strong>${esc(d.date)}</strong></td>
+                        <td><strong>${esc(taskName)}</strong>${taskDesc ? `<div style="font-size:7.5pt;color:#475569;margin-top:2pt;">${esc(taskDesc)}</div>` : ''}</td>
+
             <td>${esc(slot.label)}</td>
             <td><strong>${esc(taskName)}</strong></td>
             <td><span class="badge ${badgeClass}">${esc(status.toUpperCase())}</span></td>
